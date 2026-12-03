@@ -1,0 +1,67 @@
+# CubeFlow Stages, Methods, and Quick-Star Presets
+# Modeled on solvethecube.com's layered progression.
+
+methods:
+  - id: Beginner
+    label: Beginner Layer-by-Layer
+  - id: CFOP
+    label: CFOP Speedsolving
+
+stages:
+  - id: beginner-1
+    method: Beginner
+    title: First Layer
+    subtitle: Cross edges & bottom white corners (5 cases)
+    icon: "1"
+    description: Build the white cross on top, align center colors, and insert the 4 first-layer corners.
+
+  - id: beginner-2
+    method: Beginner
+    title: Second Layer
+    subtitle: Middle-layer edge insertion (2 cases)
+    icon: "2"
+    description: Flip the cube yellow-side up and insert non-yellow top edges left or right.
+
+  - id: beginner-3
+    method: Beginner
+    title: Last Layer (Beginner)
+    subtitle: Yellow cross, edge alignment & corner finish
+    icon: "3"
+    description: "4-step beginner last layer: orient cross, align edges, cycle corners, twist corners."
+
+  - id: f2l
+    method: CFOP
+    title: F2L (First Two Layers)
+    subtitle: Pair corner + edge simultaneously across 6 groups
+    icon: F2L
+    description: Key intuitive & algorithmic F2L cases grouped by solvethecube.com's 6 F2L categories.
+
+  - id: oll
+    method: CFOP
+    title: OLL (57 Cases)
+    subtitle: Orient all last-layer yellow stickers in 1 look
+    icon: OLL
+    description: All 57 OLLs grouped by top-face shape. Toggle "2-Look Core" to focus on the 7 essential Cross OLLs.
+
+  - id: pll
+    method: CFOP
+    title: PLL (21 Cases)
+    subtitle: Permute all last-layer pieces to solve the cube
+    icon: PLL
+    description: All 21 PLLs grouped by Edges Only, Corners Only, and Adjacent/Diagonal Swaps.
+
+presets:
+  - id: beginner
+    label: Beginner
+    description: Star all Beginner Guide algorithms
+    match:
+      beginnerDefault: true
+  - id: 2look
+    label: 2-Look
+    description: Star 2-Look OLL & PLL core algorithms
+    match:
+      twoLook: true
+  - id: clear
+    label: Reset
+    description: Clear all starred algorithms
+    action: clear

@@ -1,0 +1,219 @@
+# CFOP F2L (First Two Layers) — 6 Categories (solvethecube.com)
+
+stage: f2l
+algorithms:
+  # --- 1. Basic Inserts ---
+  - id: f2l-1
+    group: 1. Basic Inserts
+    code: F2L 1
+    name: "Split Pair: Right Insert"
+    alg: "U (R U' R')"
+    recognition: Corner white faces right; edge matches front center on top-left.
+    visual:
+      type: f2l
+      tag: BASIC
+      top: |
+        .Y.
+        YYY
+        .Y.
+      note: 3-move split pair insert
+
+  - id: f2l-2
+    group: 1. Basic Inserts
+    code: F2L 2
+    name: "Split Pair: Front Insert"
+    alg: "U' (F' U F)"
+    recognition: Corner white faces front; edge matches right center on top-back.
+    visual:
+      type: f2l
+      tag: BASIC
+      top: |
+        .Y.
+        YYY
+        .Y.
+      note: 3-move front split insert
+
+  - id: f2l-3
+    group: 1. Basic Inserts
+    code: F2L 3
+    name: "Connected Pair: Front Insert"
+    alg: "F' U' F"
+    recognition: Corner & edge already paired on top; insert straight into front-right.
+    visual:
+      type: f2l
+      tag: PAIRED
+      top: |
+        .Y.
+        YYY
+        .Y.
+      note: Direct paired insertion
+
+  - id: f2l-4
+    group: 1. Basic Inserts
+    code: F2L 4
+    name: "Connected Pair: Right Insert"
+    alg: "R U R'"
+    recognition: Corner & edge paired on top-right; insert directly with R U R'.
+    visual:
+      type: f2l
+      tag: PAIRED
+      top: |
+        .Y.
+        YYY
+        .Y.
+      note: Direct right insertion
+
+  # --- 2. Corner & Edge in Top (Same Color) ---
+  - id: f2l-5
+    group: 2. Corner & Edge in Top (Same Color)
+    code: F2L 5
+    name: "Same Top Color: Separated"
+    alg: "(U' R U R') U2 (R U' R')"
+    recognition: Both top stickers match; hide corner to pair cleanly.
+    visual:
+      type: f2l
+      tag: TOP SAME
+      top: |
+        .Y.
+        YYY
+        .Y.
+      note: Hide corner & pair in back
+
+  - id: f2l-6
+    group: 2. Corner & Edge in Top (Same Color)
+    code: F2L 6
+    name: "Same Top Color: Adjacent (Bad Pair)"
+    alg: "U (F' U2 F) U' (R U R')"
+    recognition: Corner & edge touching on top with matching top colors but flipped edge.
+    visual:
+      type: f2l
+      tag: BAD PAIR
+      top: |
+        .Y.
+        YYY
+        .Y.
+      note: Split & re-pair via F-face
+
+  # --- 3. Corner & Edge in Top (Opposite Color) ---
+  - id: f2l-7
+    group: 3. Corner & Edge in Top (Opposite Color)
+    code: F2L 7
+    name: "Opposite Top Color: Across"
+    alg: "(U' R U2 R') U2 (R U' R')"
+    recognition: Top stickers are opposite colors; U' R U2 R' pairs them immediately.
+    visual:
+      type: f2l
+      tag: TOP OPP
+      top: |
+        .Y.
+        YYY
+        .Y.
+      note: Pair with double U2 turn
+
+  - id: f2l-8
+    group: 3. Corner & Edge in Top (Opposite Color)
+    code: F2L 8
+    name: "Opposite Top Color: Close"
+    alg: "U' (R U' R') U (R U R')"
+    recognition: Opposite top colors adjacent; lift corner and join.
+    visual:
+      type: f2l
+      tag: TOP OPP
+      top: |
+        .Y.
+        YYY
+        .Y.
+      note: Setup into R U R' insert
+
+  # --- 4. White Facing Up ---
+  - id: f2l-9
+    group: 4. White Facing Up
+    code: F2L 17
+    name: "White Up: Edge on Front"
+    alg: "(R U2 R') U' (R U R')"
+    recognition: Corner has white pointing straight up; match edge with front center first.
+    visual:
+      type: f2l
+      tag: WHITE UP
+      top: |
+        .Y.
+        YYY
+        .YW
+      note: Match edge center, then R U2 R'
+
+  - id: f2l-10
+    group: 4. White Facing Up
+    code: F2L 18
+    name: "White Up: Edge on Right"
+    alg: "(F' U2 F) U (F' U' F)"
+    recognition: Corner has white pointing straight up; match edge with right center first.
+    visual:
+      type: f2l
+      tag: WHITE UP
+      top: |
+        .Y.
+        YYY
+        .YW
+      note: Match right center, then F' U2 F
+
+  # --- 5. Corner in Slot ---
+  - id: f2l-11
+    group: 5. Corner in Slot
+    code: F2L 25
+    name: Corner Solved in Slot, Edge on Top
+    alg: "(U R U' R') (U' F' U F)"
+    recognition: Bottom corner is already solved; edge sits on top-front (uses Sexy + Sledge/F-insert).
+    visual:
+      type: f2l
+      tag: IN SLOT
+      top: |
+        .Y.
+        YYY
+        .Y.
+      note: Same as Beginner 2nd Layer Right
+
+  - id: f2l-12
+    group: 5. Corner in Slot
+    code: F2L 27
+    name: Corner Twisted in Slot, Edge on Top
+    alg: "(R U' R') U (R U' R')"
+    recognition: Corner white faces right in bottom slot; edge matches on top.
+    visual:
+      type: f2l
+      tag: TWISTED
+      top: |
+        .Y.
+        YYY
+        .Y.
+      note: Extract & re-insert cleanly
+
+  # --- 6. Edge in Slot / Both in Slot ---
+  - id: f2l-13
+    group: 6. Edge in Slot / Both in Slot
+    code: F2L 31
+    name: Edge in Slot, Corner on Top (White Up)
+    alg: "(R U' R') U (F' U F)"
+    recognition: Edge is solved in middle layer; corner on top has white facing up.
+    visual:
+      type: f2l
+      tag: EDGE SLOT
+      top: |
+        .Y.
+        YYY
+        .YW
+      note: Pop edge out to pair with white-up corner
+
+  - id: f2l-14
+    group: 6. Edge in Slot / Both in Slot
+    code: F2L 37
+    name: "Both in Slot: Flipped Edge"
+    alg: "(R U' R') d (R' U2 R) U2 (R' U R)"
+    recognition: Corner solved in slot, edge in slot but flipped in place.
+    visual:
+      type: f2l
+      tag: BOTH SLOT
+      top: |
+        .Y.
+        YYY
+        .Y.
+      note: Extract pair, flip edge, re-insert

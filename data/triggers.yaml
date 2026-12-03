@@ -1,0 +1,40 @@
+# Common Rubik's Cube Fingertrick Triggers
+# Used by AlgorithmNotation.vue to color-code parenthesized trigger groups.
+
+triggers:
+  - id: sexy
+    name: Sexy Move
+    legend: Sexy Move (R U R' U')
+    tone: amber
+    patterns:
+      - "R U R' U'"
+      - "L' U' L U"
+      - "R' U' R U"
+      - "L U L' U'"
+
+  - id: sledge
+    name: Sledgehammer
+    legend: Sledgehammer (R' F R F')
+    tone: rose
+    patterns:
+      - "R' F R F'"
+      - "L F' L' F"
+      - "F R' F' R"
+      - "F' L F L'"
+
+  - id: pair-sune
+    name: Pair / Sune Trigger
+    legend: Pair / Sune
+    tone: sky
+    patterns:
+      - "R U R' U"
+      - "R U' R'"
+      - "R U2 R'"
+      - "R' U' R U'"
+      - "R' U2 R"
+      - "L' U' L U'"
+      - "L' U2 L"
+      - "U R U' R'"
+      - "U' F' U F"
+      - "U' L' U L"
+      - "U F U' F'"

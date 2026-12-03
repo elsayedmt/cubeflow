@@ -1,0 +1,26 @@
+{
+  "name": "cubeflow",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.26.0",
+  "description": "CubeFlow — Rubik's Cube Algorithm Trainer & Reference SPA",
+  "scripts": {
+    "dev": "vite",
+    "build": "pnpm validate && vite build",
+    "preview": "vite preview",
+    "validate": "node scripts/validate-yaml.mjs"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.2.8",
+    "@fontsource/jetbrains-mono": "^5.2.8",
+    "vue": "^3.5.22"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.14",
+    "@vitejs/plugin-vue": "^6.0.1",
+    "js-yaml": "^4.1.0",
+    "tailwindcss": "^4.1.14",
+    "vite": "^7.1.9"
+  }
+}

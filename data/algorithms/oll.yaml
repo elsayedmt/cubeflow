@@ -1,0 +1,1104 @@
+# CFOP OLL (Orientation of Last Layer) — All 57 Cases
+# Top face is a 3x3 grid (Y = yellow facing up, . = unoriented):
+#   row 1: Back  (BL, B, BR)
+#   row 2: Mid   (L,  U, R)
+#   row 3: Front (FL, F, FR)
+# Sides indicate outward-facing yellow stickers on U (back), R (right), D (front), L (left).
+
+stage: oll
+algorithms:
+  # --- Crosses (21-27) [2-Look Core] ---
+  - id: oll-27
+    code: OLL 27
+    name: Sune
+    group: Crosses
+    twoLook: true
+    alg: "(R U R' U) R U2 R'"
+    recognition: Yellow cross + 1 corner twisted (fish pointing front-left). Front-right corner has yellow facing you.
+    visual:
+      type: oll
+      top: |
+        .Y.
+        YYY
+        .Y.
+      sides:
+        U: [0, 0, 1]
+        R: [0, 0, 1]
+        D: [0, 0, 1]
+        L: [0, 0, 0]
+
+  - id: oll-26
+    code: OLL 26
+    name: Antisune
+    group: Crosses
+    twoLook: true
+    alg: "(R U2 R') U' (R U' R')"
+    recognition: Yellow cross + 1 corner twisted (fish pointing back-right). Front-left corner has yellow facing you.
+    visual:
+      type: oll
+      top: |
+        .Y.
+        YYY
+        Y..
+      sides:
+        U: [1, 0, 0]
+        R: [0, 0, 0]
+        D: [1, 0, 0]
+        L: [1, 0, 0]
+
+  - id: oll-21
+    code: OLL 21
+    name: Cross (Double Headlights)
+    group: Crosses
+    twoLook: true
+    alg: "(R U2 R') U' (R U R' U') (R U' R')"
+    recognition: Yellow cross with 2 headlights facing front and 2 headlights facing back.
+    visual:
+      type: oll
+      top: |
+        .Y.
+        YYY
+        .Y.
+      sides:
+        U: [1, 0, 1]
+        R: [0, 0, 0]
+        D: [1, 0, 1]
+        L: [0, 0, 0]
+
+  - id: oll-22
+    code: OLL 22
+    name: Wheel (Pi / Bruno)
+    group: Crosses
+    twoLook: true
+    alg: "R U2 (R2' U') (R2 U') (R2' U2 R)"
+    recognition: Yellow cross with headlights on the left and single outward stickers on front-right and back-right.
+    visual:
+      type: oll
+      top: |
+        .Y.
+        YYY
+        .Y.
+      sides:
+        U: [0, 0, 1]
+        R: [0, 0, 0]
+        D: [0, 0, 1]
+        L: [1, 0, 1]
+
+  - id: oll-23
+    code: OLL 23
+    name: Headlights
+    group: Crosses
+    twoLook: true
+    alg: "R2 D (R' U2 R) D' (R' U2 R')"
+    recognition: 2 solved back corners + yellow headlights facing directly toward you.
+    visual:
+      type: oll
+      top: |
+        YYY
+        YYY
+        .Y.
+      sides:
+        U: [0, 0, 0]
+        R: [0, 0, 0]
+        D: [1, 0, 1]
+        L: [0, 0, 0]
+
+  - id: oll-24
+    code: OLL 24
+    name: Chameleon (Hammerhead)
+    group: Crosses
+    twoLook: true
+    alg: "(r U R' U') (r' F R F')"
+    recognition: 2 solved right corners; left corners have yellow facing front and back.
+    visual:
+      type: oll
+      top: |
+        .YY
+        YYY
+        .YY
+      sides:
+        U: [1, 0, 0]
+        R: [0, 0, 0]
+        D: [1, 0, 0]
+        L: [0, 0, 0]
+
+  - id: oll-25
+    code: OLL 25
+    name: Bowtie (Triple Sune)
+    group: Crosses
+    twoLook: true
+    alg: "F' (r U R' U') (r' F R)"
+    recognition: Two opposite corners solved diagonally; front-left corner has yellow facing you.
+    visual:
+      type: oll
+      top: |
+        .YY
+        YYY
+        Y..
+      sides:
+        U: [0, 0, 0]
+        R: [0, 0, 1]
+        D: [1, 0, 0]
+        L: [0, 0, 0]
+
+  # --- Dots (1-4, 17-20) ---
+  - id: oll-1
+    code: OLL 1
+    name: Runway (Dot 1)
+    group: Dots
+    twoLook: false
+    alg: "(R U2) (R2' F R F') U2 (R' F R F')"
+    recognition: No top edges oriented; two bars of 3 yellow stickers on left and right.
+    visual:
+      type: oll
+      top: |
+        ...
+        .Y.
+        ...
+      sides:
+        U: [0, 1, 0]
+        R: [1, 1, 1]
+        D: [0, 1, 0]
+        L: [1, 1, 1]
+
+  - id: oll-2
+    code: OLL 2
+    name: Zamboni (Dot 2)
+    group: Dots
+    twoLook: false
+    alg: "(F R U R' U' F') (f R U R' U' f')"
+    recognition: No top edges oriented; full 3-sticker bar on left, headlights on front and back.
+    visual:
+      type: oll
+      top: |
+        ...
+        .Y.
+        ...
+      sides:
+        U: [0, 1, 1]
+        R: [0, 1, 0]
+        D: [0, 1, 1]
+        L: [1, 1, 1]
+
+  - id: oll-3
+    code: OLL 3
+    name: Anti-Mouse (Dot 3)
+    group: Dots
+    twoLook: false
+    alg: "f (R U R' U') f' U' F (R U R' U') F'"
+    recognition: Dot center with yellow corner sticker on front-left, back-left, and back-right.
+    visual:
+      type: oll
+      top: |
+        ...
+        .Y.
+        ...
+      sides:
+        U: [0, 1, 1]
+        R: [0, 1, 0]
+        D: [1, 1, 0]
+        L: [1, 1, 0]
+
+  - id: oll-4
+    code: OLL 4
+    name: Mouse (Dot 4)
+    group: Dots
+    twoLook: false
+    alg: "f (R U R' U') f' U F (R U R' U') F'"
+    recognition: Mirror of OLL 3; dot center with front-right yellow facing you.
+    visual:
+      type: oll
+      top: |
+        ...
+        .Y.
+        ...
+      sides:
+        U: [1, 1, 0]
+        R: [0, 1, 1]
+        D: [0, 1, 1]
+        L: [0, 1, 0]
+
+  - id: oll-17
+    code: OLL 17
+    name: Slash (Diagonal Dot)
+    group: Dots
+    twoLook: false
+    alg: "(R U R' U) (R' F R F') U2 (R' F R F')"
+    recognition: Two diagonal corners on top (back-left and front-right) with no edges.
+    visual:
+      type: oll
+      top: |
+        Y..
+        .Y.
+        ..Y
+      sides:
+        U: [0, 1, 1]
+        R: [0, 1, 0]
+        D: [1, 1, 0]
+        L: [0, 1, 0]
+
+  - id: oll-18
+    code: OLL 18
+    name: Crown
+    group: Dots
+    twoLook: false
+    alg: "(r U R' U) (R U2 r') (r' U' R U') (R' U2 r)"
+    recognition: Two back corners oriented on top; headlights on front.
+    visual:
+      type: oll
+      top: |
+        Y.Y
+        .Y.
+        ...
+      sides:
+        U: [0, 1, 0]
+        R: [0, 1, 0]
+        D: [1, 1, 1]
+        L: [0, 1, 0]
+
+  - id: oll-19
+    code: OLL 19
+    name: Bunny
+    group: Dots
+    twoLook: false
+    alg: "(r' R) U (R U R' U') r (R2' F R F')"
+    recognition: Two back corners oriented on top; front corners face outward left & right.
+    visual:
+      type: oll
+      top: |
+        Y.Y
+        .Y.
+        ...
+      sides:
+        U: [0, 1, 0]
+        R: [0, 1, 1]
+        D: [0, 1, 0]
+        L: [0, 1, 1]
+
+  - id: oll-20
+    code: OLL 20
+    name: X (Checkers)
+    group: Dots
+    twoLook: false
+    alg: "(r U R' U') M2 (U R U' R') U' M'"
+    recognition: All 4 corners oriented on top, 0 edges oriented (forms an X).
+    visual:
+      type: oll
+      top: |
+        Y.Y
+        .Y.
+        Y.Y
+      sides:
+        U: [0, 1, 0]
+        R: [0, 1, 0]
+        D: [0, 1, 0]
+        L: [0, 1, 0]
+
+  # --- All Corners (28, 57) ---
+  - id: oll-28
+    code: OLL 28
+    name: Stealth (Arrow)
+    group: All Corners
+    twoLook: false
+    alg: "(r U R' U') (r' R) U (R U' R')"
+    recognition: All 4 corners + 2 adjacent edges oriented; unoriented edges on front and right.
+    visual:
+      type: oll
+      top: |
+        YYY
+        YY.
+        YY.
+      sides:
+        U: [0, 0, 0]
+        R: [0, 1, 0]
+        D: [0, 1, 0]
+        L: [0, 0, 0]
+
+  - id: oll-57
+    code: OLL 57
+    name: H (Mummy)
+    group: All Corners
+    twoLook: false
+    alg: "(R U R' U') M' (U R U' r')"
+    recognition: All 4 corners + left/right edges oriented (H shape); front and back edges flipped.
+    visual:
+      type: oll
+      top: |
+        Y.Y
+        YYY
+        Y.Y
+      sides:
+        U: [0, 1, 0]
+        R: [0, 0, 0]
+        D: [0, 1, 0]
+        L: [0, 0, 0]
+
+  # --- Lines (51-52, 55-56) ---
+  - id: oll-51
+    code: OLL 51
+    name: Ant (Bottlecap)
+    group: Lines
+    twoLook: false
+    alg: "f (R U R' U') (R U R' U') f'"
+    recognition: Horizontal yellow line across middle; full 3-sticker bar on left, headlights front & back.
+    visual:
+      type: oll
+      top: |
+        ...
+        YYY
+        ...
+      sides:
+        U: [0, 1, 1]
+        R: [0, 0, 0]
+        D: [0, 1, 1]
+        L: [1, 0, 1]
+
+  - id: oll-52
+    code: OLL 52
+    name: Rice Cooker
+    group: Lines
+    twoLook: false
+    alg: "(R U R' U) R d' R U' R' F'"
+    recognition: Horizontal yellow line across middle; 3-sticker bar on right, outward corners on left.
+    visual:
+      type: oll
+      top: |
+        ...
+        YYY
+        ...
+      sides:
+        U: [1, 1, 0]
+        R: [1, 0, 1]
+        D: [1, 1, 0]
+        L: [0, 0, 0]
+
+  - id: oll-55
+    code: OLL 55
+    name: Highway
+    group: Lines
+    twoLook: false
+    alg: "(R' F) (R U R U') (R2' F') R2 U' R' (U R U R')"
+    recognition: Horizontal yellow line; full 3-sticker bars on both left and right sides.
+    visual:
+      type: oll
+      top: |
+        ...
+        YYY
+        ...
+      sides:
+        U: [0, 1, 0]
+        R: [1, 0, 1]
+        D: [0, 1, 0]
+        L: [1, 0, 1]
+
+  - id: oll-56
+    code: OLL 56
+    name: Streetlights
+    group: Lines
+    twoLook: false
+    alg: "(r' U' r) (U' R' U R) (U' R' U R) (r' U r)"
+    recognition: Horizontal yellow line; headlights on both left and right sides.
+    visual:
+      type: oll
+      top: |
+        ...
+        YYY
+        ...
+      sides:
+        U: [0, 1, 0]
+        R: [1, 0, 1]
+        D: [0, 1, 0]
+        L: [1, 0, 1]
+
+  # --- Ts (33, 45) ---
+  - id: oll-33
+    code: OLL 33
+    name: T (Key)
+    group: Ts
+    twoLook: false
+    alg: "(R U R' U') (R' F R F')"
+    recognition: T-shape on top; two yellow bars on front and back.
+    visual:
+      type: oll
+      top: |
+        ..Y
+        YYY
+        ..Y
+      sides:
+        U: [1, 1, 0]
+        R: [0, 0, 0]
+        D: [1, 1, 0]
+        L: [0, 0, 0]
+
+  - id: oll-45
+    code: OLL 45
+    name: Suit up (T)
+    group: Ts
+    twoLook: false
+    alg: "F (R U R' U') F'"
+    recognition: T-shape on top; 3-sticker bar on left, single stickers on front and back.
+    visual:
+      type: oll
+      top: |
+        ..Y
+        YYY
+        ..Y
+      sides:
+        U: [0, 1, 0]
+        R: [0, 0, 0]
+        D: [0, 1, 0]
+        L: [1, 0, 1]
+
+  # --- Zs (39, 40) ---
+  - id: oll-39
+    code: OLL 39
+    name: Big Lightning (Z1)
+    group: Zs
+    twoLook: false
+    alg: "(L F') (L' U' L U) F U' L'"
+    recognition: Z-shape on top; 3-sticker bar on back-right / front-left.
+    visual:
+      type: oll
+      top: |
+        ..Y
+        YYY
+        Y..
+      sides:
+        U: [1, 1, 0]
+        R: [0, 0, 0]
+        D: [0, 1, 1]
+        L: [0, 0, 0]
+
+  - id: oll-40
+    code: OLL 40
+    name: Anti-Lightning (Z2)
+    group: Zs
+    twoLook: false
+    alg: "(R' F) (R U R' U') F' U R"
+    recognition: Mirror Z-shape on top; front-right bar facing you.
+    visual:
+      type: oll
+      top: |
+        Y..
+        YYY
+        ..Y
+      sides:
+        U: [0, 1, 1]
+        R: [0, 0, 0]
+        D: [1, 1, 0]
+        L: [0, 0, 0]
+
+  # --- Big Ls (13-16) ---
+  - id: oll-13
+    code: OLL 13
+    name: Gun (Knight 1)
+    group: Big Ls
+    twoLook: false
+    alg: "(F U R U' R2') F' R (U R U' R')"
+    recognition: Horizontal line + front-left corner on top; 3-sticker bar on front.
+    visual:
+      type: oll
+      top: |
+        ...
+        YYY
+        Y..
+      sides:
+        U: [0, 1, 0]
+        R: [0, 0, 1]
+        D: [0, 1, 1]
+        L: [0, 0, 0]
+
+  - id: oll-14
+    code: OLL 14
+    name: Anti-Gun (Knight 2)
+    group: Big Ls
+    twoLook: false
+    alg: "(R' F) (R U R') F' R (F U' F')"
+    recognition: Horizontal line + front-right corner on top; 3-sticker bar on front.
+    visual:
+      type: oll
+      top: |
+        ...
+        YYY
+        ..Y
+      sides:
+        U: [0, 1, 0]
+        R: [0, 0, 0]
+        D: [1, 1, 0]
+        L: [0, 0, 1]
+
+  - id: oll-15
+    code: OLL 15
+    name: Squeegee (Knight 3)
+    group: Big Ls
+    twoLook: false
+    alg: "(l' U' l) (L' U' L U) (l' U l)"
+    recognition: Horizontal line + back-right corner on top; front-left bar.
+    visual:
+      type: oll
+      top: |
+        ..Y
+        YYY
+        ...
+      sides:
+        U: [1, 1, 0]
+        R: [0, 0, 0]
+        D: [0, 1, 0]
+        L: [0, 0, 1]
+
+  - id: oll-16
+    code: OLL 16
+    name: Anti-Squeegee (Knight 4)
+    group: Big Ls
+    twoLook: false
+    alg: "(r U r') (R U R' U') (r U' r')"
+    recognition: Horizontal line + back-left corner on top; front-right bar.
+    visual:
+      type: oll
+      top: |
+        Y..
+        YYY
+        ...
+      sides:
+        U: [0, 1, 1]
+        R: [0, 0, 1]
+        D: [0, 1, 0]
+        L: [0, 0, 0]
+
+  # --- Cs (34, 46) ---
+  - id: oll-34
+    code: OLL 34
+    name: City (C1)
+    group: Cs
+    twoLook: false
+    alg: "(R U R2' U') (R' F) (R U) (R U') F'"
+    recognition: C-shape on top; two outward stickers on front-left and back-left.
+    visual:
+      type: oll
+      top: |
+        .Y.
+        YY.
+        .Y.
+      sides:
+        U: [1, 0, 0]
+        R: [0, 1, 0]
+        D: [1, 0, 0]
+        L: [0, 0, 0]
+
+  - id: oll-46
+    code: OLL 46
+    name: Seein' Headlights (C2)
+    group: Cs
+    twoLook: false
+    alg: "(R' U') (R' F R F') (U R)"
+    recognition: C-shape on top with headlights facing right.
+    visual:
+      type: oll
+      top: |
+        YY.
+        .Y.
+        YY.
+      sides:
+        U: [0, 0, 0]
+        R: [1, 1, 1]
+        D: [0, 0, 0]
+        L: [0, 0, 0]
+
+  # --- Ws (36, 38) ---
+  - id: oll-36
+    code: OLL 36
+    name: Sea-Mew (W1)
+    group: Ws
+    twoLook: false
+    alg: "(L' U' L U') (L' U L U) (L F' L' F)"
+    recognition: W-shape pointing bottom-right; front-left corner faces left.
+    visual:
+      type: oll
+      top: |
+        Y..
+        YY.
+        .YY
+      sides:
+        U: [0, 1, 0]
+        R: [0, 0, 0]
+        D: [0, 0, 0]
+        L: [1, 1, 0]
+
+  - id: oll-38
+    code: OLL 38
+    name: Mario (W2)
+    group: Ws
+    twoLook: false
+    alg: "(R U R' U) (R U' R' U') (R' F R F')"
+    recognition: W-shape pointing bottom-left; front-right corner faces right.
+    visual:
+      type: oll
+      top: |
+        ..Y
+        .YY
+        YY.
+      sides:
+        U: [0, 1, 0]
+        R: [1, 1, 0]
+        D: [0, 0, 0]
+        L: [0, 0, 0]
+
+  # --- Ps (31-32, 43-44) ---
+  - id: oll-31
+    code: OLL 31
+    name: Couch (P1)
+    group: Ps
+    twoLook: false
+    alg: "(R' U') F (U R U' R') F' R"
+    recognition: P-shape on right; single stickers facing front and back.
+    visual:
+      type: oll
+      top: |
+        .YY
+        .YY
+        ..Y
+      sides:
+        U: [1, 0, 0]
+        R: [0, 0, 0]
+        D: [1, 0, 0]
+        L: [0, 1, 0]
+
+  - id: oll-32
+    code: OLL 32
+    name: Anti-Couch (P2)
+    group: Ps
+    twoLook: false
+    alg: "S (R U R' U') (R' F R f')"
+    recognition: Mirror P-shape on left; single stickers facing front and back.
+    visual:
+      type: oll
+      top: |
+        YY.
+        YY.
+        Y..
+      sides:
+        U: [0, 0, 1]
+        R: [0, 1, 0]
+        D: [0, 0, 1]
+        L: [0, 0, 0]
+
+  - id: oll-43
+    code: OLL 43
+    name: Anti-P (P3)
+    group: Ps
+    twoLook: false
+    alg: "(R' U') (F' U F) R"
+    recognition: Mirror P-shape on right with full 3-sticker bar on left.
+    visual:
+      type: oll
+      top: |
+        .YY
+        .YY
+        ..Y
+      sides:
+        U: [0, 0, 0]
+        R: [0, 0, 0]
+        D: [0, 0, 0]
+        L: [1, 1, 1]
+
+  - id: oll-44
+    code: OLL 44
+    name: P (P4)
+    group: Ps
+    twoLook: false
+    alg: "f (R U R' U') f'"
+    recognition: P-shape on left with full 3-sticker bar on right.
+    visual:
+      type: oll
+      top: |
+        YY.
+        YY.
+        Y..
+      sides:
+        U: [0, 0, 0]
+        R: [1, 1, 1]
+        D: [0, 0, 0]
+        L: [0, 0, 0]
+
+  # --- Squares & Fishes (5-6, 35, 37) ---
+  - id: oll-5
+    code: OLL 5
+    name: Right Back Wide Sune
+    group: Squares
+    twoLook: false
+    alg: "(r' U2) (R U R' U r)"
+    recognition: 2x2 yellow square in back-left; front-right bar facing you.
+    visual:
+      type: oll
+      top: |
+        YY.
+        YY.
+        ...
+      sides:
+        U: [0, 0, 0]
+        R: [0, 1, 1]
+        D: [0, 1, 1]
+        L: [0, 0, 0]
+
+  - id: oll-6
+    code: OLL 6
+    name: Right Front Wide Sune
+    group: Squares
+    twoLook: false
+    alg: "(r U2) (R' U' R U' r')"
+    recognition: 2x2 yellow square in front-left; back-right bar facing away.
+    visual:
+      type: oll
+      top: |
+        ...
+        YY.
+        YY.
+      sides:
+        U: [0, 1, 1]
+        R: [1, 1, 0]
+        D: [0, 0, 0]
+        L: [0, 0, 0]
+
+  - id: oll-35
+    code: OLL 35
+    name: Fish Salad
+    group: Squares
+    twoLook: false
+    alg: "(R U2) (R2' F R F') (R U2 R')"
+    recognition: Fish shape pointing back-left with wings on front-left and back-right.
+    visual:
+      type: oll
+      top: |
+        .YY
+        .YY
+        .Y.
+      sides:
+        U: [0, 0, 1]
+        R: [0, 1, 0]
+        D: [0, 1, 0]
+        L: [0, 0, 1]
+
+  - id: oll-37
+    code: OLL 37
+    name: Mounted Fish
+    group: Squares
+    twoLook: false
+    alg: "F (R U' R' U') (R U R' F')"
+    recognition: Fish shape pointing back-left with 2 solved corners on front-left and back-left.
+    visual:
+      type: oll
+      top: |
+        YY.
+        YY.
+        ...
+      sides:
+        U: [0, 0, 1]
+        R: [0, 1, 0]
+        D: [0, 1, 0]
+        L: [0, 0, 0]
+
+  # --- Little Ls (47-50, 53-54) ---
+  - id: oll-47
+    code: OLL 47
+    name: Anti-Breakneck (L1)
+    group: Little Ls
+    twoLook: false
+    alg: "F' (L' U' L U) (L' U' L U) F"
+    recognition: Small L in back-right; 3-sticker bar on left, headlights on front and back.
+    visual:
+      type: oll
+      top: |
+        .Y.
+        .YY
+        ...
+      sides:
+        U: [0, 0, 1]
+        R: [0, 1, 0]
+        D: [0, 1, 1]
+        L: [1, 0, 1]
+
+  - id: oll-48
+    code: OLL 48
+    name: Breakneck (L2)
+    group: Little Ls
+    twoLook: false
+    alg: "F (R U R' U') (R U R' U') F'"
+    recognition: Small L in back-left; 3-sticker bar on right, headlights on front and back.
+    visual:
+      type: oll
+      top: |
+        .Y.
+        YY.
+        ...
+      sides:
+        U: [1, 0, 0]
+        R: [1, 0, 1]
+        D: [1, 1, 0]
+        L: [0, 1, 0]
+
+  - id: oll-49
+    code: OLL 49
+    name: Right Back Squeezy (L3)
+    group: Little Ls
+    twoLook: false
+    alg: "r U' (r2' U) (r2 U) (r2' U' r)"
+    recognition: Small L in back-right; full 3-sticker bar on left, outward corners on right.
+    visual:
+      type: oll
+      top: |
+        .Y.
+        .YY
+        ...
+      sides:
+        U: [0, 0, 0]
+        R: [1, 1, 1]
+        D: [0, 1, 0]
+        L: [1, 0, 1]
+
+  - id: oll-50
+    code: OLL 50
+    name: Right Front Squeezy (L4)
+    group: Little Ls
+    twoLook: false
+    alg: "(r' U) (r2 U') (r2' U') (r2 U r')"
+    recognition: Small L in front-right; full 3-sticker bar on left, outward corners on right.
+    visual:
+      type: oll
+      top: |
+        ...
+        .YY
+        .Y.
+      sides:
+        U: [0, 1, 0]
+        R: [1, 1, 1]
+        D: [0, 0, 0]
+        L: [1, 0, 1]
+
+  - id: oll-53
+    code: OLL 53
+    name: Frying Pan (L5)
+    group: Little Ls
+    twoLook: false
+    alg: "(l' U' L U') (L' U L U') (L' U2 l)"
+    recognition: Small L in back-left; headlights on both left and right sides.
+    visual:
+      type: oll
+      top: |
+        .Y.
+        YY.
+        ...
+      sides:
+        U: [0, 0, 0]
+        R: [1, 1, 1]
+        D: [0, 1, 0]
+        L: [1, 0, 1]
+
+  - id: oll-54
+    code: OLL 54
+    name: Anti-Frying Pan (L6)
+    group: Little Ls
+    twoLook: false
+    alg: "(r U R' U) (R U' R' U) (R U2 r')"
+    recognition: Small L in back-right; headlights on both left and right sides.
+    visual:
+      type: oll
+      top: |
+        .Y.
+        .YY
+        ...
+      sides:
+        U: [0, 0, 0]
+        R: [1, 0, 1]
+        D: [0, 1, 0]
+        L: [1, 1, 1]
+
+  # --- Others / Awkward & Lightning (7-12, 29-30, 41-42) ---
+  - id: oll-7
+    code: OLL 7
+    name: Lightning (Wide Sune)
+    group: Others
+    twoLook: false
+    alg: "(r U R' U) (R U2 r')"
+    recognition: Small lightning bolt; front-left corner + back & right edges.
+    visual:
+      type: oll
+      top: |
+        .Y.
+        .YY
+        .Y.
+      sides:
+        U: [0, 0, 1]
+        R: [0, 0, 1]
+        D: [0, 0, 1]
+        L: [0, 1, 0]
+
+  - id: oll-8
+    code: OLL 8
+    name: Reverse Lightning
+    group: Others
+    twoLook: false
+    alg: "(l' U' L U') (L' U2 l)"
+    recognition: Mirror lightning bolt; front-right corner + back & left edges.
+    visual:
+      type: oll
+      top: |
+        .Y.
+        YY.
+        .Y.
+      sides:
+        U: [1, 0, 0]
+        R: [0, 1, 0]
+        D: [1, 0, 0]
+        L: [0, 0, 0]
+
+  - id: oll-9
+    code: OLL 9
+    name: Kite
+    group: Others
+    twoLook: false
+    alg: "(R U R' U') (R' F) (R2 U R' U') F'"
+    recognition: Kite shape; front-right corner solved, left and front edges unoriented.
+    visual:
+      type: oll
+      top: |
+        .Y.
+        YY.
+        ..Y
+      sides:
+        U: [1, 0, 0]
+        R: [0, 0, 0]
+        D: [0, 1, 0]
+        L: [1, 1, 0]
+
+  - id: oll-10
+    code: OLL 10
+    name: Anti-Kite
+    group: Others
+    twoLook: false
+    alg: "(R U R' U) (R' F R F') (R U2 R')"
+    recognition: Mirror kite shape; front-left corner solved, right and front edges unoriented.
+    visual:
+      type: oll
+      top: |
+        .Y.
+        .YY
+        Y..
+      sides:
+        U: [0, 0, 1]
+        R: [0, 1, 1]
+        D: [0, 1, 0]
+        L: [0, 0, 0]
+
+  - id: oll-11
+    code: OLL 11
+    name: Downstairs
+    group: Others
+    twoLook: false
+    alg: "(r' R2) (U R' U) (R U2 R' U) M'"
+    recognition: Lightning bolt with front-right corner solved.
+    visual:
+      type: oll
+      top: |
+        .Y.
+        YY.
+        ..Y
+      sides:
+        U: [0, 0, 0]
+        R: [0, 0, 0]
+        D: [0, 1, 0]
+        L: [1, 1, 1]
+
+  - id: oll-12
+    code: OLL 12
+    name: Upstairs
+    group: Others
+    twoLook: false
+    alg: "M' (R' U' R U') (R' U2 R U') (R' r)"
+    recognition: Lightning bolt with front-left corner solved.
+    visual:
+      type: oll
+      top: |
+        .Y.
+        .YY
+        Y..
+      sides:
+        U: [0, 0, 0]
+        R: [1, 1, 1]
+        D: [0, 1, 0]
+        L: [0, 0, 0]
+
+  - id: oll-29
+    code: OLL 29
+    name: Spotted Chameleon
+    group: Others
+    twoLook: false
+    alg: "(R U R' U') (R U' R') (F' U' F) (R U R')"
+    recognition: Awkward shape with 2 solved right corners + back & left edges.
+    visual:
+      type: oll
+      top: |
+        .YY
+        YY.
+        .YY
+      sides:
+        U: [1, 0, 0]
+        R: [0, 0, 0]
+        D: [0, 1, 0]
+        L: [0, 1, 0]
+
+  - id: oll-30
+    code: OLL 30
+    name: Anti-Spotted Chameleon
+    group: Others
+    twoLook: false
+    alg: "F (R' F R2 U') (R' U' R U) (R' F2)"
+    recognition: Mirror awkward shape with 2 solved left corners.
+    visual:
+      type: oll
+      top: |
+        YY.
+        YYY
+        .Y.
+      sides:
+        U: [0, 0, 1]
+        R: [0, 1, 0]
+        D: [0, 1, 0]
+        L: [0, 0, 0]
+
+  - id: oll-41
+    code: OLL 41
+    name: Awkward Fish 1
+    group: Others
+    twoLook: false
+    alg: "(R U R' U) (R U2 R') F (R U R' U') F'"
+    recognition: 2 back corners solved + front and right edges oriented; headlights in front.
+    visual:
+      type: oll
+      top: |
+        Y.Y
+        .YY
+        .Y.
+      sides:
+        U: [0, 1, 0]
+        R: [0, 0, 0]
+        D: [1, 0, 1]
+        L: [0, 1, 0]
+
+  - id: oll-42
+    code: OLL 42
+    name: Awkward Fish 2
+    group: Others
+    twoLook: false
+    alg: "(R' U' R U') (R' U2 R) F (R U R' U') F'"
+    recognition: Mirror awkward fish; 2 back corners solved + front and left edges oriented.
+    visual:
+      type: oll
+      top: |
+        Y.Y
+        YY.
+        .Y.
+      sides:
+        U: [0, 1, 0]
+        R: [0, 1, 0]
+        D: [1, 0, 1]
+        L: [0, 0, 0]

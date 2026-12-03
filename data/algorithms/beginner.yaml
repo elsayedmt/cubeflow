@@ -1,0 +1,225 @@
+# Beginner Layer-by-Layer Guide Algorithms (solvethecube.com)
+# Top face diagrams use a 3x3 grid: Y = yellow, W = white, . = unoriented/other
+
+algorithms:
+  # --- Stage 1: First Layer ---
+  - id: beg-cross
+    stage: beginner-1
+    group: Cross
+    code: Step 1
+    name: Swap Adjacent Cross Edges
+    beginnerDefault: true
+    alg: "R' U' R U R'"
+    recognition: Hold the two swapped white cross edges on the Front and Right top positions.
+    visual:
+      type: beginner
+      badge: CROSS
+      top: |
+        .W.
+        WWW
+        .W.
+      arrows:
+        - { from: 5, to: 7, bidir: true }
+      note: Aligns Front & Right cross pieces
+
+  - id: beg-c1
+    stage: beginner-1
+    group: Corners
+    code: Corner 1
+    name: "Bottom Corner: White Facing Left"
+    beginnerDefault: true
+    alg: "F D F'"
+    recognition: Corner sits in bottom-front-right below its target slot with white facing left.
+    visual:
+      type: beginner
+      badge: LEFT
+      top: |
+        WWW
+        WWW
+        WW.
+      note: White sticker faces Left on D-layer
+
+  - id: beg-c2
+    stage: beginner-1
+    group: Corners
+    code: Corner 2
+    name: "Bottom Corner: White Facing Right"
+    beginnerDefault: true
+    alg: "R' D' R"
+    recognition: Corner sits in bottom-front-right below its target slot with white facing right.
+    visual:
+      type: beginner
+      badge: RIGHT
+      top: |
+        WWW
+        WWW
+        WW.
+      note: White sticker faces Right on D-layer
+
+  - id: beg-c3
+    stage: beginner-1
+    group: Corners
+    code: Corner 3
+    name: "Bottom Corner: White Facing Down"
+    beginnerDefault: true
+    alg: "R' D R F D2 F'"
+    recognition: Corner sits directly below its target slot with white sticker pointing straight down.
+    visual:
+      type: beginner
+      badge: DOWN
+      top: |
+        WWW
+        WWW
+        WW.
+      note: White sticker faces Bottom (D)
+
+  - id: beg-c4
+    stage: beginner-1
+    group: Corners
+    code: Corner 4
+    name: "Top Corner: Twisted in Slot"
+    beginnerDefault: true
+    alg: "R' D R F D F'"
+    recognition: Corner is already in the top-front-right slot, but twisted incorrectly.
+    visual:
+      type: beginner
+      badge: TWIST
+      top: |
+        WWW
+        WWW
+        WW.
+      note: Corner in slot, wrong orientation
+
+  # --- Stage 2: Second Layer ---
+  - id: beg-e-right
+    stage: beginner-2
+    group: Middle Edges
+    code: Edge Right
+    name: Insert Edge to Front-Right
+    beginnerDefault: true
+    alg: "(U R U' R') (U' F' U F)"
+    recognition: Match top edge front sticker with its center color; top sticker belongs on the Right face.
+    visual:
+      type: beginner
+      badge: "→ RIGHT"
+      top: |
+        .Y.
+        YYY
+        .Y.
+      arrows:
+        - { from: 7, to: 5 }
+      note: Top-Front edge goes to Mid-Right
+
+  - id: beg-e-left
+    stage: beginner-2
+    group: Middle Edges
+    code: Edge Left
+    name: Insert Edge to Front-Left
+    beginnerDefault: true
+    alg: "(U' L' U L) (U F U' F')"
+    recognition: Match top edge front sticker with its center color; top sticker belongs on the Left face.
+    visual:
+      type: beginner
+      badge: "← LEFT"
+      top: |
+        .Y.
+        YYY
+        .Y.
+      arrows:
+        - { from: 7, to: 3 }
+      note: Top-Front edge goes to Mid-Left
+
+  # --- Stage 3: Beginner Last Layer ---
+  - id: beg-ll-line
+    stage: beginner-3
+    group: 1. Yellow Cross
+    code: Cross Line
+    name: "Yellow Cross: Horizontal Line"
+    beginnerDefault: true
+    alg: "F (R U R' U') F'"
+    recognition: Yellow bar runs horizontally left-to-right across the top center.
+    visual:
+      type: oll
+      top: |
+        ...
+        YYY
+        ...
+      sides:
+        U: [0, 1, 0]
+        R: [0, 0, 0]
+        D: [0, 1, 0]
+        L: [0, 0, 0]
+
+  - id: beg-ll-l
+    stage: beginner-3
+    group: 1. Yellow Cross
+    code: Cross L
+    name: "Yellow Cross: Backwards L (9 o'clock)"
+    beginnerDefault: true
+    alg: "F (U R U' R') F'"
+    recognition: Yellow L-shape sits in the back-left (9 o'clock & 12 o'clock edges).
+    visual:
+      type: oll
+      top: |
+        .Y.
+        YY.
+        ...
+      sides:
+        U: [0, 0, 0]
+        R: [0, 1, 0]
+        D: [0, 1, 0]
+        L: [0, 0, 0]
+
+  - id: beg-ll-edges
+    stage: beginner-3
+    group: 2. Align Cross
+    code: Swap Edges
+    name: Cycle 3 Last-Layer Edges
+    beginnerDefault: true
+    alg: "U (R U R' U) (R U2 R')"
+    recognition: Hold 1 solved edge in the Back (or Back & Right); cycles the other 3 edges.
+    visual:
+      type: pll
+      bars: [U]
+      headlights: []
+      arrows:
+        - { from: 7, to: 3 }
+        - { from: 3, to: 5 }
+        - { from: 5, to: 7 }
+
+  - id: beg-ll-cpos
+    stage: beginner-3
+    group: 3. Position Corners
+    code: Niklas
+    name: Cycle 3 Last-Layer Corners
+    beginnerDefault: true
+    alg: "U R U' L' U R' U' L"
+    recognition: Hold 1 correctly positioned corner in the Front-Right; cycles the other 3 corners.
+    visual:
+      type: pll
+      bars: []
+      headlights: []
+      arrows:
+        - { from: 6, to: 0 }
+        - { from: 0, to: 2 }
+        - { from: 2, to: 6 }
+
+  - id: beg-ll-corient
+    stage: beginner-3
+    group: 4. Orient Corners
+    code: Corner Twist
+    name: Twist Front-Right Corner
+    beginnerDefault: true
+    alg: "(R' D' R D)"
+    recognition: Repeat (R' D' R D) 2x or 4x until front-right corner has yellow on top, then turn U (not cube!) to bring next twisted corner to front-right.
+    visual:
+      type: oll
+      top: |
+        YYY
+        YYY
+        YY.
+      sides:
+        U: [0, 0, 0]
+        R: [0, 0, 1]
+        D: [0, 0, 0]
+        L: [0, 0, 0]

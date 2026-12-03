@@ -1,0 +1,360 @@
+# CFOP PLL (Permutation of Last Layer) — All 21 Cases
+# Grid indices for swap arrows (top-down view):
+#   0 1 2  (back row:  BL, B, BR)
+#   3 4 5  (mid row:   L,  U, R)
+#   6 7 8  (front row: FL, F, FR)
+# Sides for bars & headlights: U (back), R (right), D (front), L (left)
+
+stage: pll
+algorithms:
+  # --- Edges Only (2-Look Core) ---
+  - id: pll-h
+    code: H Perm
+    name: H Permutation
+    group: Edges Only
+    twoLook: true
+    alg: "(M2 U M2) U2 (M2 U M2)"
+    recognition: All corners solved; opposite edges swap (Front↔Back, Left↔Right).
+    visual:
+      type: pll
+      bars: []
+      headlights: [U, R, D, L]
+      arrows:
+        - { from: 1, to: 7, bidir: true }
+        - { from: 3, to: 5, bidir: true }
+
+  - id: pll-z
+    code: Z Perm
+    name: Z Permutation
+    group: Edges Only
+    twoLook: true
+    alg: "R' U' R2 U (R U R' U') R U R U' R U' R' U2"
+    altAlgs:
+      - "(M2' U M2' U) M' (U2 M2' U2) M'"
+    recognition: All corners solved; adjacent edges swap (Front↔Right, Back↔Left).
+    visual:
+      type: pll
+      bars: []
+      headlights: [U, R, D, L]
+      arrows:
+        - { from: 1, to: 3, bidir: true }
+        - { from: 5, to: 7, bidir: true }
+
+  - id: pll-ua
+    code: Ua Perm
+    name: Ua Permutation (CCW)
+    group: Edges Only
+    twoLook: true
+    alg: "R2 U' (R' U' R) U R U (R U' R)"
+    altAlgs:
+      - "(M2 U M) U2 (M' U M2)"
+    recognition: Solved bar in back; 3 front/side edges cycle counter-clockwise.
+    visual:
+      type: pll
+      bars: [U]
+      headlights: [R, D, L]
+      arrows:
+        - { from: 7, to: 5 }
+        - { from: 5, to: 3 }
+        - { from: 3, to: 7 }
+
+  - id: pll-ub
+    code: Ub Perm
+    name: Ub Permutation (CW)
+    group: Edges Only
+    twoLook: true
+    alg: "(R' U R' U') R' U' (R' U R) U R2"
+    altAlgs:
+      - "(M2 U' M) U2 (M' U' M2)"
+    recognition: Solved bar in back; 3 front/side edges cycle clockwise.
+    visual:
+      type: pll
+      bars: [U]
+      headlights: [R, D, L]
+      arrows:
+        - { from: 7, to: 3 }
+        - { from: 3, to: 5 }
+        - { from: 5, to: 7 }
+
+  # --- Corners Only (2-Look Core) ---
+  - id: pll-aa
+    code: Aa Perm
+    name: Aa Permutation
+    group: Corners Only
+    twoLook: true
+    alg: "x z' R2 U2 (R' D' R) U2 (R' D R') z x'"
+    altAlgs:
+      - "x (R' U R') D2 (R U' R') D2 R2 x'"
+    recognition: 2x2 solved block on back-left; headlights on right; 3 corners cycle.
+    visual:
+      type: pll
+      bars: []
+      headlights: [R]
+      arrows:
+        - { from: 2, to: 8 }
+        - { from: 8, to: 6 }
+        - { from: 6, to: 2 }
+
+  - id: pll-ab
+    code: Ab Perm
+    name: Ab Permutation
+    group: Corners Only
+    twoLook: true
+    alg: "x R2 D2 (R U R') D2 (R U' R) x'"
+    recognition: 2x2 solved block on front-left; headlights on back; 3 corners cycle.
+    visual:
+      type: pll
+      bars: []
+      headlights: [U]
+      arrows:
+        - { from: 0, to: 2 }
+        - { from: 2, to: 8 }
+        - { from: 8, to: 0 }
+
+  - id: pll-e
+    code: E Perm
+    name: E Permutation
+    group: Corners Only
+    twoLook: true
+    alg: "R2 U R' U' y (R U R' U') (R U R' U') (R U R') y' (R U' R2')"
+    altAlgs:
+      - "x' (R U' R' D) (R U R' D') (R U R' D) (R U' R' D') x"
+    recognition: All edges solved; front corners swap with back corners (no headlights).
+    visual:
+      type: pll
+      bars: []
+      headlights: []
+      arrows:
+        - { from: 0, to: 6, bidir: true }
+        - { from: 2, to: 8, bidir: true }
+
+  # --- Edges & Corners (Adjacent Swap) ---
+  - id: pll-t
+    code: T Perm
+    name: T Permutation
+    group: Edges & Corners
+    twoLook: true
+    alg: "(R U R' U') R' F R2 U' R' U' R U R' F'"
+    recognition: Headlights on left + 2-sticker bars on front & back; right corners & left/right edges swap.
+    visual:
+      type: pll
+      bars: []
+      headlights: [L]
+      arrows:
+        - { from: 2, to: 8, bidir: true }
+        - { from: 3, to: 5, bidir: true }
+
+  - id: pll-f
+    code: F Perm
+    name: F Permutation
+    group: Edges & Corners
+    twoLook: false
+    alg: "U' (R' U R U') R2 (F' U' F U) x (R U R' U') R2 x'"
+    altAlgs:
+      - "R' U' F' (R U R' U') R' F R2 U' R' U' (R U R' U) R"
+    recognition: Full 3-sticker solved bar on left; right corners & front/back edges swap.
+    visual:
+      type: pll
+      bars: [L]
+      headlights: []
+      arrows:
+        - { from: 2, to: 8, bidir: true }
+        - { from: 1, to: 7, bidir: true }
+
+  - id: pll-ja
+    code: Ja Perm
+    name: Ja Permutation
+    group: Edges & Corners
+    twoLook: false
+    alg: "L' U' L F (L' U' L U) L F' L2 U L U"
+    recognition: Full 3-sticker bar on right + 2-sticker bar on back; front-left corner & front edge swap.
+    visual:
+      type: pll
+      bars: [R]
+      headlights: []
+      arrows:
+        - { from: 0, to: 6, bidir: true }
+        - { from: 3, to: 7, bidir: true }
+
+  - id: pll-jb
+    code: Jb Perm
+    name: Jb Permutation
+    group: Edges & Corners
+    twoLook: false
+    alg: "R U R' F' (R U R' U') R' F R2 U' R' U'"
+    recognition: Full 3-sticker bar on left + 2-sticker bar on back; front-right corner & front edge swap.
+    visual:
+      type: pll
+      bars: [L]
+      headlights: []
+      arrows:
+        - { from: 2, to: 8, bidir: true }
+        - { from: 5, to: 7, bidir: true }
+
+  - id: pll-ra
+    code: Ra Perm
+    name: Ra Permutation
+    group: Edges & Corners
+    twoLook: false
+    alg: "(L U2 L') U2 L F' (L' U' L U) L F L2 U"
+    recognition: Headlights on left + 2-sticker bar on front-right; back corners & front/right edges swap.
+    visual:
+      type: pll
+      bars: []
+      headlights: [L]
+      arrows:
+        - { from: 0, to: 2, bidir: true }
+        - { from: 5, to: 7, bidir: true }
+
+  - id: pll-rb
+    code: Rb Perm
+    name: Rb Permutation
+    group: Edges & Corners
+    twoLook: false
+    alg: "(R' U2 R) U2 R' F (R U R' U') R' F' R2 U'"
+    recognition: Headlights on right + 2-sticker bar on front-left; back corners & front/left edges swap.
+    visual:
+      type: pll
+      bars: []
+      headlights: [R]
+      arrows:
+        - { from: 0, to: 2, bidir: true }
+        - { from: 3, to: 7, bidir: true }
+
+  # --- Edges & Corners (Diagonal Swap) ---
+  - id: pll-y
+    code: Y Perm
+    name: Y Permutation
+    group: Edges & Corners
+    twoLook: true
+    alg: "(F R U' R') U' (R U R' F') (R U R' U') (R' F R F')"
+    recognition: 2-sticker bars on back-left & front-left; diagonal corners (back-left ↔ front-right) swap.
+    visual:
+      type: pll
+      bars: []
+      headlights: []
+      arrows:
+        - { from: 0, to: 8, bidir: true }
+        - { from: 1, to: 3, bidir: true }
+
+  - id: pll-v
+    code: V Perm
+    name: V Permutation
+    group: Edges & Corners
+    twoLook: false
+    alg: "(R' U R' U') y (R' D R' D') R2 y' (R' B' R B R)"
+    recognition: 2x2 solved block in back-left; diagonal corners (back-left ↔ front-right) + front/right edges swap.
+    visual:
+      type: pll
+      bars: []
+      headlights: []
+      arrows:
+        - { from: 0, to: 8, bidir: true }
+        - { from: 5, to: 7, bidir: true }
+
+  - id: pll-na
+    code: Na Perm
+    name: Na Permutation
+    group: Edges & Corners
+    twoLook: false
+    alg: "(R U R' U) (R U R' F') (R U R' U') R' F R2 U' R' U2 (R U' R')"
+    recognition: 2-sticker bars on right of every face; diagonal corners + left/right edges swap.
+    visual:
+      type: pll
+      bars: []
+      headlights: []
+      arrows:
+        - { from: 2, to: 6, bidir: true }
+        - { from: 3, to: 5, bidir: true }
+
+  - id: pll-nb
+    code: Nb Perm
+    name: Nb Permutation
+    group: Edges & Corners
+    twoLook: false
+    alg: "(R' U R U') R' (F' U' F) (R U R' F) R' F' (R U' R)"
+    recognition: 2-sticker bars on left of every face; diagonal corners + left/right edges swap.
+    visual:
+      type: pll
+      bars: []
+      headlights: []
+      arrows:
+        - { from: 0, to: 8, bidir: true }
+        - { from: 3, to: 5, bidir: true }
+
+  # --- G Perms (4 Corner + Edge Cycles) ---
+  - id: pll-ga
+    code: Ga Perm
+    name: Ga Permutation
+    group: G Perms
+    twoLook: false
+    alg: "y R2' u (R' U R' U') (R u' R2) y' (R' U R)"
+    recognition: Headlights on left + 2-sticker bar on front-right.
+    visual:
+      type: pll
+      bars: []
+      headlights: [L]
+      arrows:
+        - { from: 0, to: 2 }
+        - { from: 2, to: 8 }
+        - { from: 8, to: 0 }
+        - { from: 1, to: 5 }
+        - { from: 5, to: 3 }
+        - { from: 3, to: 1 }
+
+  - id: pll-gb
+    code: Gb Perm
+    name: Gb Permutation
+    group: G Perms
+    twoLook: false
+    alg: "(R' U' R) y R2 u (R' U R U') (R u' R2)"
+    recognition: Headlights on left + 2-sticker bar on back-right.
+    visual:
+      type: pll
+      bars: []
+      headlights: [L]
+      arrows:
+        - { from: 0, to: 8 }
+        - { from: 8, to: 2 }
+        - { from: 2, to: 0 }
+        - { from: 1, to: 3 }
+        - { from: 3, to: 5 }
+        - { from: 5, to: 1 }
+
+  - id: pll-gc
+    code: Gc Perm
+    name: Gc Permutation
+    group: G Perms
+    twoLook: false
+    alg: "y R2' u' R U' (R U R' u) R2 y (R U' R')"
+    recognition: Headlights on right + 2-sticker bar on front-left.
+    visual:
+      type: pll
+      bars: []
+      headlights: [R]
+      arrows:
+        - { from: 0, to: 6 }
+        - { from: 6, to: 2 }
+        - { from: 2, to: 0 }
+        - { from: 1, to: 3 }
+        - { from: 3, to: 5 }
+        - { from: 5, to: 1 }
+
+  - id: pll-gd
+    code: Gd Perm
+    name: Gd Permutation
+    group: G Perms
+    twoLook: false
+    alg: "y2 (R U R') y' (R2 u' R) U' (R' U R') u R2"
+    recognition: Headlights on right + 2-sticker bar on back-left.
+    visual:
+      type: pll
+      bars: []
+      headlights: [R]
+      arrows:
+        - { from: 0, to: 2 }
+        - { from: 2, to: 6 }
+        - { from: 6, to: 0 }
+        - { from: 1, to: 5 }
+        - { from: 5, to: 3 }
+        - { from: 3, to: 1 }
